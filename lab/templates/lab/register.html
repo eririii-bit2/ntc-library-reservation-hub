@@ -1,0 +1,13 @@
+{% extends 'lab/base.html' %}
+
+{% block content %}
+<div class="card auth-card">
+    <h2>Student Registration</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn">Create Account</button>
+    </form>
+    <p>Already have an account? <a href="{% url 'login' %}">Login here</a></p>
+</div>
+{% endblock %}

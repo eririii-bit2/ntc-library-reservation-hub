@@ -1,0 +1,50 @@
+{% extends 'lab/base.html' %}
+
+{% block content %}
+<div class="time-banner">
+    Date & Time: {{ current_time }}
+</div>
+
+<div class="card">
+    <h2>Reserve a PC Station or Lab Equipment</h2>
+    <form method="post">
+        {% csrf_token %}
+        <p><label><strong>Select Available Item:</strong></label><br>{{ form.item }}</p>
+        <p><label><strong>Select Time Slot:</strong></label><br>{{ form.time_slot }}</p>
+        <button type="submit" class="btn">Submit Reservation</button>
+    </form>
+</div>
+
+<div class="card">
+    <h2>My Reservations</h2>
+    <table>
+        <tr><th>ID</th><th>Item / PC</th><th>Time Slot</th><th>Status</th></tr>
+        {% for r in my_reservations %}
+        <tr>
+            <td>#{{ r.id }}</td>
+            <td>{{ r.item.name }}</td>
+            <td>{{ r.time_slot }}</td>
+            <td><span class="badge {{ r.status }}">{{ r.status }}</span></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4">You have no reservations yet.</td></tr>
+        {% endfor %}
+    </table>
+</div>
+
+<div class="card">
+    <h2>Live Lab Inventory Status</h2>
+    <table>
+        <tr><th>Name</th><th>Category</th><th>Status</th></tr>
+        {% for item in items %}
+        <tr>
+            <td>{{ item.name }}</td>
+            <td>{{ item.category }}</td>
+            <td><span class="badge {{ item.status }}">{{ item.status }}</span></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="3">No items added yet.</td></tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}
