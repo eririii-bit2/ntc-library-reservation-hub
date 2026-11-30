@@ -1,1 +1,1 @@
-# NTC_lab_reservation
+# NTC Library Reservation Hub
