@@ -1,5 +1,5 @@
 :root {
-    --bg: #0f172a;
+    --bg: #FFFDD0 ;
     --surface: #1e293b;
     --text: #e2e8f0;
     --heading: #f8fafc;
@@ -8,7 +8,7 @@
     --nav-bg: #020617;
     --input-bg: #0f172a;
     --input-border: #475569;
-    --banner-bg: #1e3a8a;
+    --banner-bg: #ffffff;
     --banner-text: #bfdbfe;
 }
 
@@ -114,3 +114,4 @@ select, input {
     margin-bottom: 20px;
     font-weight: 500;
 }
+
