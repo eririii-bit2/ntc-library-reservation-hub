@@ -30,9 +30,15 @@ source venv/bin/activate
 3. **Install** `django`:
 ```bash
 python -m pip install django
-
+ 
 ```
-4. **Run** the server:
+4. **Create** admin
+```bash
+python manage.py createsuperuser
+```
+and follow the instructions.
+
+6. **Run** the server:
 ```bash
 python manage.py runserver
 
