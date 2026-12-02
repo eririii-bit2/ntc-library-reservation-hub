@@ -3,21 +3,23 @@
 ### Project Overview
 This system lets students Laboratory equipment in NTC Library locally through a Django web portal without waiting in line.
 
-### Tools
+### Tools used
 1. Visual Studio Code
 2. Django
-3. Python
+3. Python 3
 4. WorldTimeAPI
 5. SQLite
 6. HTML, CSS, Tkinter
 
-### Setup
-1. **Clone** the repository and navigate into the project directory:
+### Setting up
+1. Open your `cmd` and **Clone** the repository and navigate into the project directory then open:
 ```bash
-git clone (https://github.com/eririii-bit2/ntc-library-reservation-hub.git)
+git clone https://github.com/eririii-bit2/ntc-library-reservation-hub.git
 cd ntc-library-reservation-hub
+code .
 
 ```
+
 2. **Create and activate** a virtual environment:
 ```bash
 python -m venv venv
@@ -27,22 +29,26 @@ venv/Scripts/activate
 source venv/bin/activate
 
 ```
-3. **Install** `django`:
+
+3. **Install** `django requests`:
 ```bash
-python -m pip install django
- 
+python -m pip install django requests
+
 ```
+
 4. **Create** admin
 ```bash
 python manage.py createsuperuser
+
 ```
-and follow the instructions.
+Then follow the instructions.
 
 6. **Run** the server:
 ```bash
 python manage.py runserver
 
 ```
+
 ----
 ### Folder Structure
 ```text
