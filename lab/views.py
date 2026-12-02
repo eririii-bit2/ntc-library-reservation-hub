@@ -9,6 +9,7 @@ from .models import LabItem, Reservation
 
 
 def get_manila_time():
+    """External API integration using WorldTimeAPI with safe offline fallback."""
     try:
         res = requests.get("http://worldtimeapi.org/api/timezone/Asia/Manila", timeout=3)
         if res.status_code == 200:
@@ -16,7 +17,7 @@ def get_manila_time():
             return raw_dt[:19].replace("T", " ") + " (WorldTimeAPI)"
     except Exception:
         pass
-    return datetime.now().strftime("%Y-%m-%d, %H:%M:%S") + " (Local Server)"
+    return datetime.now().strftime("%Y-%m-%d %H:%M:%S") + " (Local Server)"
 
 
 def register_view(request):
